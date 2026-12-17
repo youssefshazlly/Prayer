@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ويدجت التاريخ والصلاة</title>
+<meta name="claude:search" content="ويدجت عربي يعرض التاريخ الهجري والميلادي بتوقيت مصر ومواعيد الصلوات الخمس بطريقة الهيئة المصرية العامة للمساحة، مع عداد للصلاة الجاية وعداد أيام رمضان أو العيد. فيه صفحة تانية بذكر أو حديث أو آية بتتغير. تصميم أوف وايت بلمسة وردي وكتابة نبيتي وهجري نحاسي.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مواقيت">
+<style>
+:root{--bg:#efe7e3;--ink:#4a1020;--sub:#6b4a52;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1416;--sub:#c9b5ba}}
+:root[data-theme="dark"]{--bg:#1c1416;--sub:#c9b5ba}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);font-family:"Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif;padding:16px;color:var(--sub);min-height:100vh}
+.wrap{max-width:420px;margin:0 auto}
+.pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.card{min-width:100%;scroll-snap-align:center;position:relative;overflow:hidden;border-radius:28px;padding:18px 18px 16px;color:#4a1020;
+background:radial-gradient(circle at 100% 0,#f9e3e6 0,transparent 55%),radial-gradient(circle at 0 100%,#f6dfe0 0,transparent 50%),#fbf6f2;box-shadow:0 6px 24px rgba(74,16,32,.15)}
+.rose{position:absolute;left:-60px;bottom:-60px;width:210px;height:210px;opacity:.12;pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;position:relative}
+.day{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:700}
+.day svg{width:22px;height:22px}
+.next{font-size:15px;display:flex;gap:6px;align-items:baseline;color:#4a1020}
+.next b{font-size:22px;color:#a2432c;font-variant-numeric:tabular-nums;direction:ltr}
+.dates{display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;text-align:center;margin:10px 0 8px;position:relative}
+.dates i{height:70%;background:#4a102033;align-self:center;min-height:60px}
+.n{font-size:54px;font-weight:800;line-height:1.1}
+.g .n{color:#4a1020}
+.h .n,.h .m{color:#b0653a}
+.m{font-size:18px}
+.bar{height:12px;border-radius:8px;background:#4a10201f;overflow:hidden;position:relative}
+.bar div{height:100%;background:#a2432c;border-radius:8px;transition:width .6s}
+.rem{font-size:15px;margin-top:6px;position:relative}
+.pr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px;position:relative}
+.pr div{text-align:center;padding:8px 2px;border-radius:14px;background:#4a10200d;font-size:13px}
+.pr b{display:block;font-size:14px;margin-top:2px;font-variant-numeric:tabular-nums}
+.pr .on{background:#a2432c;color:#fff}
+.loc{font-size:12px;margin-top:10px;opacity:.7;background:none;border:0;color:inherit;font-family:inherit;padding:0;cursor:pointer;position:relative}
+.dhikr{display:flex;flex-direction:column;justify-content:center;min-height:300px;text-align:center;position:relative}
+.tag{align-self:center;font-size:13px;color:#fff;background:#b0653a;border-radius:12px;padding:3px 12px;margin-bottom:14px}
+.txt{font-size:23px;line-height:1.9;font-weight:600}
+.src{margin-top:14px;font-size:14px;color:#b0653a}
+.btn{align-self:center;margin-top:18px;border:0;background:#a2432c;color:#fff;border-radius:14px;padding:9px 22px;font-size:15px;font-family:inherit;cursor:pointer}
+.tabs{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.tabs button{border:0;border-radius:12px;padding:7px 18px;background:#4a10201a;color:var(--sub);font-family:inherit;font-size:14px;cursor:pointer}
+.tabs button.on{background:#a2432c;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="pages" id="pages">
+<section class="card" id="p1">
+<svg class="rose" viewBox="-100 -100 200 200" fill="none" stroke="#4a1020" stroke-width="1.2"><circle r="95"/><circle r="70"/><rect x="-55" y="-55" width="110" height="110"/><rect x="-55" y="-55" width="110" height="110" transform="rotate(45)"/><rect x="-35" y="-35" width="70" height="70"/><rect x="-35" y="-35" width="70" height="70" transform="rotate(45)"/><circle r="22"/><path d="M0-95V95M-95 0H95M-67-67L67 67M-67 67L67-67"/></svg>
+<div class="top">
+<div class="day"><svg viewBox="-12 -12 24 24" fill="none" stroke="#a2432c" stroke-width="2"><rect x="-7" y="-7" width="14" height="14"/><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></svg><span id="wd">—</span></div>
+<div class="next"><span id="nn">—</span><b id="cd">--:--:--</b></div>
+</div>
+<div class="dates">
+<div class="g"><div class="n" id="gd">—</div><div class="m" id="gm">—</div></div><i></i>
+<div class="h"><div class="n" id="hd">—</div><div class="m" id="hm">—</div></div>
+</div>
+<div class="bar"><div id="pb" style="width:0"></div></div>
+<div class="rem" id="rem">—</div>
+<div class="pr" id="pr"></div>
+<button class="loc" id="loc">📍 تحديد موقعي</button>
+</section>
+<section class="card" id="p2">
+<svg class="rose" viewBox="-100 -100 200 200" fill="none" stroke="#4a1020" stroke-width="1.2"><circle r="95"/><rect x="-55" y="-55" width="110" height="110"/><rect x="-55" y="-55" width="110" height="110" transform="rotate(45)"/><circle r="22"/></svg>
+<div class="dhikr"><span class="tag" id="tg"></span><div class="txt" id="tx"></div><div class="src" id="sr"></div><button class="btn" id="nx">التالي</button></div>
+</section>
+</div>
+<div class="tabs"><button class="on" data-p="p1">المواقيت</button><button data-p="p2">ذكر وآية</button></div>
+</div>
+<script>
+const TZ='Africa/Cairo',R=Math.PI/180,$=id=>document.getElementById(id);
+const NAMES=['الفجر','الظهر','العصر','المغرب','العشاء'];
+let lat=30.0444,lng=31.2357,locLabel='القاهرة (افتراضي)';
+try{const s=JSON.parse(localStorage.getItem('loc')||'null');if(s){lat=s.lat;lng=s.lng;locLabel='موقعك'}}catch(e){}
+const F=(o,l)=>new Intl.DateTimeFormat(l,Object.assign({timeZone:TZ},o));
+const fTime=F({hour:'numeric',minute:'2-digit',hour12:true},'ar-EG-u-nu-latn');
+const fWd=F({weekday:'long'},'ar-EG-u-ca-gregory-nu-latn');
+const fGm=F({month:'long',year:'numeric'},'ar-EG-u-ca-gregory-nu-latn');
+const fHm=F({month:'long',year:'numeric'},'ar-EG-u-ca-islamic-umalqura-nu-latn');
+const fHn=F({day:'numeric',month:'numeric',year:'numeric'},'en-u-ca-islamic-umalqura-nu-latn');
+const fG=F({day:'numeric',month:'numeric',year:'numeric'},'en-u-ca-gregory');
+const parts=(f,t)=>{const o={};f.formatToParts(t).forEach(p=>o[p.type]=+p.value);return o};
+function sun(jd){const D=jd-2451545,g=(357.529+.98560028*D)%360,q=(280.459+.98564736*D)%360,L=(q+1.915*Math.sin(g*R)+.02*Math.sin(2*g*R))%360,e=23.439-3.6e-7*D;
+let RA=Math.atan2(Math.cos(e*R)*Math.sin(L*R),Math.cos(L*R))/R/15;RA=((RA%24)+24)%24;let eq=q/15-RA;if(eq>12)eq-=24;if(eq<-12)eq+=24;
+return{decl:Math.asin(Math.sin(e*R)*Math.sin(L*R))/R,eqt:eq}}
+// الهيئة المصرية العامة للمساحة: فجر 19.5° / عشاء 17.5° / عصر قياسي / مغرب +1 دقيقة
+function times(y,m,d){const base=Date.UTC(y,m-1,d),jd=base/864e5+2440587.5-lng/360,n=12-lng/15-sun(jd).eqt;
+const T=(a,h)=>{const dc=sun(jd+h/24).decl,t=(-Math.sin(a*R)-Math.sin(dc*R)*Math.sin(lat*R))/(Math.cos(dc*R)*Math.cos(lat*R));return Math.acos(Math.max(-1,Math.min(1,t)))/R/15};
+const dc=sun(jd+.625).decl,asrA=-Math.atan(1/(1+Math.tan(Math.abs(lat-dc)*R)))/R;
+return[n-T(19.5,5),n,n+T(asrA,15),n+T(.833,18)+1/60,n+T(17.5,19)].map(h=>base+h*36e5)}
+function pad(n){return String(n).padStart(2,'0')}
+function render(){
+const now=Date.now(),c=parts(fG,now);
+$('wd').textContent=fWd.format(now);
+$('gd').textContent=c.day;$('gm').textContent=fGm.format(now);
+const h=parts(fHn,now);$('hd').textContent=h.day;$('hm').textContent=fHm.format(now).replace(/\s*هـ?$/,'')+' هـ';
+// prayers
+const t0=times(c.year,c.month,c.day),t1=times(c.year,c.month,c.day+1);
+let idx=t0.findIndex(t=>t>now),nt,nm;
+if(idx<0){nt=t1[0];nm=0}else{nt=t0[idx];nm=idx}
+const s=Math.max(0,Math.floor((nt-now)/1000));
+$('nn').textContent=NAMES[nm]+' بعد';$('cd').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60);
+$('pr').innerHTML=t0.map((t,i)=>`<div class="${i===nm?'on':''}">${NAMES[i]}<b>${fTime.format(t)}</b></div>`).join('');
+// ramadan / eid
+const inR=h.month===9,target=inR?10:9;let days=0;
+for(let d=0;d<400;d++){const p=parts(fHn,now+d*864e5);if(p.day===1&&p.month===target){days=d;break}}
+if(inR){$('rem').textContent='باقي '+days+' يوم على العيد';$('pb').style.width=Math.min(100,h.day/30*100)+'%'}
+else{$('rem').textContent='باقي '+days+' يوم على رمضان';$('pb').style.width=Math.max(2,Math.min(100,(1-days/354)*100))+'%'}
+$('loc').textContent='📍 '+locLabel+' · اضغط للتحديث';
+}
+$('loc').onclick=()=>{if(!navigator.geolocation){return}navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude;lng=p.coords.longitude;locLabel='موقعك';try{localStorage.setItem('loc',JSON.stringify({lat,lng}))}catch(e){}render()},()=>{locLabel='تعذر تحديد الموقع';render()},{timeout:8000})};
+// ذكر
+const D=[
+['آية','«أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ»','سورة الرعد: 28'],
+['آية','«فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا»','سورة الشرح: 5-6'],
+['آية','«فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ»','سورة البقرة: 152'],
+['آية','«وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ»','سورة الطلاق: 3'],
+['آية','«رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي»','سورة طه: 25-26'],
+['حديث صحيح','«إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى»','متفق عليه'],
+['حديث صحيح','«كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ»','متفق عليه'],
+['حديث صحيح','«لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ»','متفق عليه'],
+['حديث صحيح','«الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ»','متفق عليه'],
+['حديث صحيح','«مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ»','رواه مسلم'],
+['ذكر','«لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ» — كَنْزٌ مِنْ كُنُوزِ الْجَنَّةِ','متفق عليه'],
+['ذكر','«سُبْحَانَ اللَّهِ وَبِحَمْدِهِ» مِائَةَ مَرَّةٍ تُحَطُّ بِهَا الْخَطَايَا','متفق عليه'],
+['ذكر','«أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ» — كَانَ النَّبِيُّ ﷺ يَسْتَغْفِرُ فِي الْيَوْمِ أَكْثَرَ مِنْ سَبْعِينَ مَرَّةً','رواه البخاري']];
+let k=Math.floor(Date.now()/864e5)%D.length;
+function showD(){const d=D[k];$('tg').textContent=d[0];$('tx').textContent=d[1];$('sr').textContent=d[2]}
+$('nx').onclick=()=>{k=(k+1)%D.length;showD()};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{$(b.dataset.p).scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
+$('pages').addEventListener('scroll',()=>{const r=$('pages'),on=Math.abs(r.scrollLeft)>r.clientWidth/2?1:0;document.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('on',i===on))});
+showD();render();setInterval(render,1000);
+</script>
+</body>
+</html>
